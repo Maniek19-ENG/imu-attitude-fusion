@@ -1,4 +1,4 @@
-# IMU Attitude Estimation — Sensor Fusion in MATLAB
+# IMU attitude estimation: sensor fusion in MATLAB
 
 Roll/pitch estimation from a 6-axis IMU (gyroscope + accelerometer),
 implemented and compared three ways in **pure base MATLAB** (no
@@ -6,10 +6,13 @@ toolboxes): naive gyro integration, a **complementary filter**, and a
 **Kalman filter** that also estimates the gyro bias online.
 
 The project includes a physics-based IMU simulator with ground truth,
-a regression test suite, and a parser for real logs produced by my
+a regression test suite, and a parser for the log format of my
 bare-metal STM32 + MPU-6050 driver
-([github.com/Maniek19-ENG/stm32-driver](https://github.com/Maniek19-ENG/stm32-driver)) —
-so the same filters run on simulated and real hardware data.
+([github.com/Maniek19-ENG/stm32-driver](https://github.com/Maniek19-ENG/stm32-driver)).
+
+Status, December 2026: every result below comes from simulated data.
+`examples/sample_log.txt` is a short example in the driver's output format, not a
+recording from a sensor. The filters have not been run on data from a real board.
 
 ```
                  gyro (fast, drifts)   accel (slow, noisy, unbiased)
@@ -33,7 +36,7 @@ RMSE against ground truth on the default 60 s simulation (t > 5 s):
 | Complementary filter  | ~1.6°     | ~1.4°      | 3 lines of math, no model |
 | Kalman filter         | ~1.6°     | ~1.1°      | + gyro bias to ±0.3 °/s   |
 
-† grows with time — that is the point of the comparison.
+† grows with time, which is the point of the comparison.
 Exact numbers are printed by `examples/run_demo.m` and enforced as
 regression bounds in `tests/run_tests.m`.
 
@@ -58,7 +61,7 @@ Works on MATLAB R2016b+ and GNU Octave 7+.
 │   └── parse_mpu6050_log.m     imports stm32-driver UART logs
 ├── examples/
 │   ├── run_demo.m              full comparison with plots
-│   └── sample_log.txt          real-format MPU-6050 log excerpt
+│   └── sample_log.txt          example in the driver's log format
 ├── tests/run_tests.m           assert-based regression suite
 └── docs/THEORY.md              derivations and tuning guide
 ```
@@ -72,7 +75,7 @@ Works on MATLAB R2016b+ and GNU Octave 7+.
 - **Why estimate the bias?** MEMS gyro bias (≈1–3 °/s for the MPU-6050,
   temperature-dependent) is the dominant error source. The demo plots
   the KF bias states converging onto the true simulated bias within
-  seconds — that convergence is also a regression test.
+  seconds, and that is also a regression test.
 - **Honest accelerometer model:** the simulator injects linear-
   acceleration bursts that corrupt the accelerometer but not the gyro,
   which is exactly the disturbance sensor fusion exists to reject.
@@ -81,4 +84,4 @@ See [docs/THEORY.md](docs/THEORY.md) for the full derivation.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).

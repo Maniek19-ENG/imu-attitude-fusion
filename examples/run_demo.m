@@ -74,7 +74,7 @@ legend('KF bias x', 'KF bias y', 'true bias x', 'true bias y', ...
        'Location', 'best');
 title('Kalman filter converging on the true gyro bias');
 
-%% 5. Bonus: run the same pipeline on real STM32 log data
+%% 5. Bonus: run the same pipeline on a log in the STM32 driver's format
 logfile = fullfile(fileparts(mfilename('fullpath')), 'sample_log.txt');
 if exist(logfile, 'file') == 2
     real = parse_mpu6050_log(logfile);
